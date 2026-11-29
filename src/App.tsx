@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Reveal } from './components/Reveal';
 import { SampleEstimateCard } from './components/SampleEstimateCard';
+import { path, shop } from './shop';
 
 function App() {
   const formRef = useRef<HTMLDivElement>(null);
@@ -60,11 +61,11 @@ function Header({ onCta }: { onCta: () => void }) {
         </div>
         <div className="flex items-center gap-3">
           <a
-            href="tel:+15551234567"
+            href={shop.phoneTel}
             className="hidden items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-white sm:flex"
           >
             <Phone className="h-3.5 w-3.5" />
-            (555) 123-4567
+            {shop.phoneDisplay}
           </a>
           <button
             onClick={onCta}
@@ -118,8 +119,7 @@ function Hero({ onCta }: { onCta: () => void }) {
               <span className="block text-neutral-400">backed by a clear estimate.</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-neutral-400">
-              We inspect the damage, explain what needs fixing, and give you a written breakdown
-              before any work begins. Bring it in, and we'll take it from there.
+              {path.hero}
             </p>
             <div className="mt-12 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <button
@@ -129,7 +129,7 @@ function Hero({ onCta }: { onCta: () => void }) {
                 Request a Free Estimate
                 <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
               </button>
-              <p className="text-sm text-neutral-500">No obligation. No cost.</p>
+              <p className="text-sm text-neutral-500">{path.walkIn}</p>
             </div>
           </div>
 
@@ -146,10 +146,10 @@ function Hero({ onCta }: { onCta: () => void }) {
 /* ─────────────────────────── Trust Bar ─────────────────────────── */
 
 const TRUST_ITEMS = [
-  { icon: Clock, label: 'Reply within 1 business day' },
+  { icon: Clock, label: shop.replyWindow },
   { icon: ShieldHalf, label: 'Direct insurance coordination' },
-  { icon: BadgeCheck, label: '12-month workmanship warranty' },
-  { icon: MapPin, label: 'Springfield, MA · Serving Western MA' },
+  { icon: BadgeCheck, label: shop.warranty },
+  { icon: MapPin, label: `${shop.place} · Serving ${shop.serviceArea}` },
 ] as const;
 
 function TrustBar() {
@@ -215,8 +215,7 @@ function WhatEstimateIncludes() {
               What the free estimate includes
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-neutral-400">
-              Every estimate is a real inspection, not a guess. Here is exactly what happens when you
-              bring your vehicle in.
+              {path.estimateIntro}
             </p>
           </div>
         </Reveal>
@@ -249,8 +248,8 @@ const STEPS = [
   },
   {
     n: '02',
-    title: 'We schedule a shop inspection',
-    body: 'We reach out within one business day to set up an in-person inspection appointment at a time that works for your schedule.',
+    title: 'We set a time for the inspection',
+    body: 'We call within one business day to set a time for the in-person inspection.',
   },
   {
     n: '03',
@@ -367,7 +366,7 @@ const EstimateForm = forwardRef<HTMLDivElement>((_props, ref) => {
               Request a free estimate
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-400">
-              Tell us about your vehicle and the damage. We'll take it from there.
+              {path.formIntro}
             </p>
           </div>
         </Reveal>
@@ -386,17 +385,16 @@ const EstimateForm = forwardRef<HTMLDivElement>((_props, ref) => {
               </div>
               <h3 className="mt-6 text-2xl font-bold text-white">Request received</h3>
               <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-400">
-                We'll follow up within one business day to schedule your in-shop inspection. Keep an
-                eye on your phone or inbox.
+                {path.success}
               </p>
               <div className="mt-8 flex flex-col items-center gap-2 text-sm text-neutral-500">
                 <div className="flex items-center gap-1.5">
                   <Phone className="h-3.5 w-3.5 text-amber-400/60" />
-                  <a href="tel:+15551234567" className="transition-colors hover:text-white">
-                    (555) 123-4567
+                  <a href={shop.phoneTel} className="transition-colors hover:text-white">
+                    {shop.phoneDisplay}
                   </a>
                 </div>
-                <p>or reply to our email to reach us sooner.</p>
+                <p>{shop.hours}</p>
               </div>
               <button
                 onClick={() => setSubmitted(false)}
@@ -526,7 +524,7 @@ const EstimateForm = forwardRef<HTMLDivElement>((_props, ref) => {
                   Submit Estimate Request
                 </button>
                 <p className="mt-4 text-center text-sm text-neutral-500">
-                  We'll follow up within one business day to schedule your inspection.
+                  {path.formFollowUp}
                 </p>
               </div>
             </form>
@@ -579,8 +577,7 @@ function FinalCta({ onCta }: { onCta: () => void }) {
             Start with a free estimate
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-400">
-            Bring your vehicle in for an honest inspection and a clear written breakdown. No
-            pressure, no cost.
+            {path.close}
           </p>
           <button
             onClick={onCta}
@@ -591,19 +588,19 @@ function FinalCta({ onCta }: { onCta: () => void }) {
           </button>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-neutral-500">
             <a
-              href="tel:+15551234567"
+              href={shop.phoneTel}
               className="flex items-center gap-1.5 transition-colors hover:text-neutral-300"
             >
               <Phone className="h-3.5 w-3.5 text-amber-400/60" />
-              (555) 123-4567
+              {shop.phoneDisplay}
             </a>
             <span aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-amber-400/60" />
-              Springfield, MA
+              {shop.place}
             </span>
             <span aria-hidden="true">·</span>
-            <span>Mon–Fri 8am–5pm</span>
+            <span>{shop.hours}</span>
           </div>
         </Reveal>
       </div>
@@ -624,15 +621,15 @@ function Footer() {
           </div>
           <div className="flex flex-col items-center gap-1 text-sm text-neutral-500 sm:items-end">
             <a
-              href="tel:+15551234567"
+              href={shop.phoneTel}
               className="flex items-center gap-1.5 transition-colors hover:text-neutral-300"
             >
               <Phone className="h-3.5 w-3.5 text-amber-400/60" />
-              (555) 123-4567
+              {shop.phoneDisplay}
             </a>
             <p className="flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 text-amber-400/60" />
-              Springfield, MA · Mon–Fri 8am–5pm
+              {shop.place} · {shop.hours}
             </p>
           </div>
         </div>

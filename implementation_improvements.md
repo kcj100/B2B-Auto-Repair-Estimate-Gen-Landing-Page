@@ -2,7 +2,7 @@
 
 > **Purpose:** Tracking plan for the frontend-only improvements identified in the design review. No backend, no form submission, no new services.
 >
-> **Status:** Not started. Check items off in place as each slice lands.
+> **Status:** Phase 0 locked. Check items off in place as each slice lands.
 >
 > **Constraint:** Static UI and copy only. The estimate form may keep its current fake success state. Do not wire Supabase, email, uploads, or a real scheduler in this plan.
 
@@ -17,7 +17,7 @@
 
 ### Master progress
 
-- [ ] Phase 0 — Decisions and content gates
+- [x] Phase 0 — Decisions and content gates
 - [ ] Phase 1 — Page order and copy
 - [ ] Phase 2 — Header, mobile call bar, and closing block
 - [ ] Phase 3 — Hero, proof, and sample estimate
@@ -54,23 +54,31 @@ Lock these before rewriting sections so placeholders do not get baked in as if t
 
 ### Path
 
-- [ ] Choose the customer path and use it everywhere (hero, steps, buttons, form).
-  - **Recommended:** request a time, then come in for the inspection.
-  - Walk-ins stay available during posted hours, stated in one sentence under the hero button.
-- [ ] Remove mixed instructions. “Bring it in, and we’ll take it from there” and “fill out the form so we can schedule” should not both be the main instruction.
+- [x] Choose the customer path and use it everywhere (hero, steps, buttons, form).
+  - **Locked:** request a time, then come in for the inspection.
+  - Walk-ins stay available during posted hours, stated in one sentence under the hero button: “Walk-ins are welcome Mon–Fri, 8am–5pm.”
+- [x] Remove mixed instructions. “Bring it in, and we’ll take it from there” and “fill out the form so we can schedule” should not both be the main instruction.
+
+### Phase 0 lock
+
+Facts and omissions live in `src/shop.ts`. Later phases should read from there instead of inventing shop details.
+
+**Kept as written:** (555) 123-4567, Mon–Fri 8am–5pm, 12-month workmanship warranty, reply within one business day, Springfield, MA, Western MA.
+
+**Still omitted (boxes below stay open until a real fact arrives):** street address, public email, Google rating, years in business, certifications, insurer names, before/after photos. Directions URL is city-level (`Springfield, MA`) and can be swapped when a street exists. The success screen does not mention email.
 
 ### Content gates
 
 Use the placeholder in parentheses until the shop supplies the real value. Do not invent ratings, years, certifications, or insurer relationships.
 
-- [ ] Street address (placeholder: neighborhood or “Springfield, MA” plus a directions link that can be updated)
-- [ ] Public email for the success screen (placeholder: omit the “reply to our email” line until an address exists)
-- [ ] Google rating and review count (placeholder: omit the stars rather than show a fake score)
-- [ ] Years in business (placeholder: omit)
-- [ ] Certifications such as I-CAR or ASE (placeholder: omit)
-- [ ] Insurers they actually work with (placeholder: omit logos; keep the insurance copy generic)
-- [ ] Before/after photo pairs the shop can publish (placeholder: skip Phase 7)
-- [ ] Confirm the phone number, hours, and warranty wording that are already on the page are the ones to keep
+- [ ] Street address (placeholder in use: “Springfield, MA” and `shop.directionsHref`, a city search that can be updated)
+- [ ] Public email for the success screen (placeholder in use: “reply to our email” is omitted)
+- [ ] Google rating and review count (placeholder in use: no stars)
+- [ ] Years in business (placeholder in use: omitted)
+- [ ] Certifications such as I-CAR or ASE (placeholder in use: omitted)
+- [ ] Insurers they actually work with (placeholder in use: no logos; insurance copy stays generic)
+- [ ] Before/after photo pairs the shop can publish (placeholder in use: skip Phase 7)
+- [x] Confirm the phone number, hours, and warranty wording that are already on the page are the ones to keep
 
 ---
 
